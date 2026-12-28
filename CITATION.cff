@@ -1,0 +1,7 @@
+cff-version: "1.2.0"
+message: "Please credit cyclic-triple-cover, link to https://github.com/leelan5334-svg/cyclic-triple-cover and indicate whether you made changes. See ATTRIBUTION.md for examples."
+type: "software"
+title: "循环群的互异三元和 (cyclic-triple-cover)"
+authors: [{"name": "cyclic-triple-cover"}]
+repository-code: "https://github.com/leelan5334-svg/cyclic-triple-cover"
+url: "https://github.com/leelan5334-svg/cyclic-triple-cover"
