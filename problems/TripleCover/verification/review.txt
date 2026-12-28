@@ -1,0 +1,18 @@
+Lean 4.36.0 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9.
+Mathlib fc4f59e577feb1a4956671bc04ac18aaaf8cd842. All dependency pins matched.
+Empty initial extension directory. The base power and composite proofs are built separately.
+CyclicReview/Question.lean  sha256 e07c37e99e8431083d2f9d1076b14aad62866734f7a79e54eee59fe92d7e72bc
+CyclicReview/View.lean  sha256 594bd271ea90f34750102585d8583d6535a462bff61916dd19638d239d50ae80
+'CyclicReview.sums_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CyclicReview.exact_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+CyclicReview/Arithmetic.lean  sha256 16a242f6493fcbced662ecb5bd6ec61bc69efa17c143c8a58cce703bb98d2084
+'CyclicReview.gain_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CyclicReview.literal_case' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CyclicReview.value_matches' depends on axioms: [propext, Classical.choice, Quot.sound]
+CyclicReview/Small.lean  sha256 69bf8c6bbfc5941c1869766c9712e4111ca652d74611ee9393afccac512682a7
+'CyclicReview.excess_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CyclicReview.small_values' depends on axioms: [propext, Classical.choice, Quot.sound]
+CyclicReview/Finish.lean  sha256 cbf9823dbcfd045d7660127eaecb517584c41b2110f3436eab56c9650ef48bd1
+'CyclicReview.uniform_answer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CyclicReview.all_orders' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS. Rebuilt 5 modules and audited 9 declarations.

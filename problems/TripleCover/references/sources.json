@@ -1,0 +1,37 @@
+[
+  {
+    "file": "1412.4058v1.pdf",
+    "source": "https://arxiv.org/pdf/1412.4058v1",
+    "sha256": "e79fbb1f0c3f2f680c2349f3f00de0d7bb631d5dd7f09859b2a3eeb95dd64c05",
+    "pages": 23,
+    "bytes": 224038
+  },
+  {
+    "file": "1303.3539v1.pdf",
+    "source": "https://arxiv.org/pdf/1303.3539v1",
+    "sha256": "a2d3b2834624c8e154e1feb8f2c3533e935ea08752030e4d687b82e328ae2b22",
+    "pages": 3,
+    "bytes": 55155
+  },
+  {
+    "file": "2610.14496v1.pdf",
+    "source": "https://arxiv.org/pdf/2610.14496v1",
+    "sha256": "733ff057f82f9e6383ebb2d9c2e087d295c56dd1d398016930ed395644487c91",
+    "pages": 24,
+    "bytes": 501472
+  },
+  {
+    "file": "2602.10402v1.pdf",
+    "source": "https://arxiv.org/pdf/2602.10402v1",
+    "sha256": "bd3a9f22cc405e09c4730e078aacca74e37aa6b6ac94610c3f7632a503b46621",
+    "pages": 25,
+    "bytes": 441933
+  },
+  {
+    "file": "Bajnok-erratum-2017.pdf",
+    "source": "https://cervantes.erdospublish.org/archive/2017/udt.2017.12.issue-2/UDT.2017.2.00008/Corrigendum_to_the_h-Critical_Number_of_Finite_Abelian_Groups.pdf",
+    "sha256": "72459280e477b2674e70110a927813a4373b3244a8571e6f366d9caf98fb2428",
+    "pages": 6,
+    "bytes": 85686
+  }
+]

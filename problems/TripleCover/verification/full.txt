@@ -1,0 +1,83 @@
+Lean 4.36.0 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9.
+Mathlib fc4f59e577feb1a4956671bc04ac18aaaf8cd842. All dependency pins matched.
+Empty initial extension directory. The base power and composite proofs are built separately.
+AllCritical/Statement.lean  sha256 702dd6c1af4b7f1e83b075de8b37cc5abda7c0bf5b7f2a5ff1be116be6629e6d
+AllCritical/Factors.lean  sha256 c02d04882c31b2f837a42aa0745791873440de4f80c313a69bcd80e5001e2e4c
+'TripleCover.Full.prime_two_factor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TripleCover.Full.factor_cases' depends on axioms: [propext, Classical.choice, Quot.sound]
+AllCritical/Moments.lean  sha256 9238061b3dbfb99c15c75106e0e95b1157626ea16ff177fa633e6a9d7e2464e8
+'TripleCover.Full.read_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TripleCover.Full.cube_product' depends on axioms: [propext, Classical.choice, Quot.sound]
+AllCritical/Coefficient.lean  sha256 f20d6d462bdd11465d4e9d24bdec9ed5dfc09d41e1f66974eca58cef8569f514
+'TripleCover.Full.below' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TripleCover.Full.coefficient' depends on axioms: [propext, Classical.choice, Quot.sound]
+AllCritical/Wedges.lean  sha256 fe137a94be03ce0ce52e29403da1079900560824dd7b62a5d8716681abd2ca21
+'TripleCover.Full.linear_top' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TripleCover.Full.alt_top' depends on axioms: [propext, Classical.choice, Quot.sound]
+AllCritical/Prime.lean  sha256 30d3a6325c71b9ecb453b1334c295dbd3f594da635b0234f6fff0b15d6980112
+'TripleCover.Full.ordinary_prime' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TripleCover.Full.two_prime' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TripleCover.Full.three_prime' depends on axioms: [propext, Classical.choice, Quot.sound]
+AllCritical/Chart.lean  sha256 0b52fc35f5fc8fd531fa6868855eb47aeadf44acdbcbc6bcd5165f3a9afc56c6
+'TripleCover.Full.chart_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TripleCover.Full.Chart.counts' depends on axioms: [propext, Classical.choice, Quot.sound]
+AllCritical/Profile.lean  sha256 0d4805d8ddb279338d6f65ad76de9242b6c9bccae71ae7066a05d2a2ad760416
+'TripleCover.Full.profile_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
+AllCritical/Layers.lean  sha256 ed368531c7a11e45e58fa80a67ecdf7efadd23507317a8845bddbf6c80771a3d
+'TripleCover.Full.mass_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TripleCover.Full.split_layers' depends on axioms: [propext, Classical.choice, Quot.sound]
+AllCritical/Local.lean  sha256 f24f7f89a2192cc7ee62be321a5e6c520b0255dbd6f6a2826fbdaec81ef5c682
+'TripleCover.Full.no_mixed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TripleCover.Full.no_two_low' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TripleCover.Full.only_diag' depends on axioms: [propext, Classical.choice, Quot.sound]
+AllCritical/Tight.lean  sha256 00123fe5d626b542ea572d55d7fd9d80686063ea028eb4e0d977f7b57af4a6c7
+'TripleCover.Full.Tight.outside' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TripleCover.Full.Tight.contains' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TripleCover.Full.Tight.contains_separate' depends on axioms: [propext, Classical.choice, Quot.sound]
+AllCritical/TightSize.lean  sha256 64aad0ce3ab0ba42bbb8c41e4d3ea7668f421319a9df0a1f7f644124942379d1
+'TripleCover.Full.Tight.first_equal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TripleCover.Full.Tight.equal_index' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TripleCover.Full.Tight.indices' depends on axioms: [propext, Classical.choice, Quot.sound]
+AllCritical/Collapse.lean  sha256 a0684969c56a7fe05ab90c5676a1e841739373f1bb9dcbea5a2fc062a071ec14
+'TripleCover.Full.Tight.support' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TripleCover.Full.Tight.collapse' depends on axioms: [propext, Classical.choice, Quot.sound]
+AllCritical/Descend.lean  sha256 1d3a92a0cb1485a8a4b127cc48cd9893d8d200e9075d5166f2a81f41043d5641
+'TripleCover.Full.real_profile' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TripleCover.Full.collapse_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+AllCritical/Packets.lean  sha256 5477b4b1ac9d4f1902df7c2b93abb8391ac933990f081f9e8b2a484a6ad9373d
+'TripleCover.Full.packet_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TripleCover.Full.packets_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+AllCritical/HighLayers.lean  sha256 0b0567d4debd2bcd818888a26b073d24a90200b24148409ec27f26cea2ccea41
+'TripleCover.Full.middle_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TripleCover.Full.level_induction' depends on axioms: [propext, Classical.choice, Quot.sound]
+AllCritical/Pairing.lean  sha256 74e22b76efda8feb291cfc57c500991d546eb71ddf7c9becea1b7fe02d1c52ca
+'TripleCover.Full.paired_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TripleCover.Full.full_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TripleCover.Full.five_center' depends on axioms: [propext, Classical.choice, Quot.sound]
+AllCritical/Center.lean  sha256 dca0f66ae08ad2d5dc12760fb6dc59f41b4b4baef6ea829f7a9706a50e47cfad
+'TripleCover.Full.get_center' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TripleCover.Full.Center.extra' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TripleCover.Full.Center.descend' depends on axioms: [propext, Classical.choice, Quot.sound]
+AllCritical/ResidueOne.lean  sha256 7ccb44be52e0a1a55503aa58a9525a745018d2a1d37f10d93a482be17aca997f
+'TripleCover.Full.mass_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+AllCritical/ResidueTwoBase.lean  sha256 fdce203d82e58ce93ee2bff058ede50eaea9790f642eb7be79582bac018aa16b
+'TripleCover.Full.max_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TripleCover.Full.deficit_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+AllCritical/ResidueTwo.lean  sha256 541791f58085c0a323eb3980b78f7b438f340d3329a94bc7458c8c1ac0f27137
+'TripleCover.Full.mass_two_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TripleCover.Full.mass_two_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+AllCritical/Induction.lean  sha256 f9c93e4591efe335b4b4c052815849f147ffb4e47d8d22c6ad57bbb4d421d26e
+'TripleCover.Full.step_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TripleCover.Full.step_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TripleCover.Full.coprime_families' depends on axioms: [propext, Classical.choice, Quot.sound]
+AllCritical/CleanResult.lean  sha256 28b8aa974c6846e89a1a3ca1427e45fe813be5d64f650159763397f1c26cfd3b
+'TripleCover.Full.interval_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TripleCover.Full.index_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TripleCover.Full.exact_no_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TripleCover.Full.exact_with_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+AllCritical/Answer.lean  sha256 f1048756d756eb587e726c873664d56ce2ede4eea5f9bd5b854032192d61bd9c
+'TripleCover.Full.no_two_multiple' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TripleCover.Full.first_multiple' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TripleCover.Full.even_case' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TripleCover.Full.solved' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS. Rebuilt 24 modules and audited 55 declarations.

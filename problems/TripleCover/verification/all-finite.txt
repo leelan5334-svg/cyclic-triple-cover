@@ -1,0 +1,67 @@
+PASS. The compact divisor maximum matches Proposition 15 on all 9990 orders from 11 to 10000.
+PASS. Checked a lower witness at each order from 1 to 800, including 10 and 15.
+PASS. Matching witnesses and node counts from C and Python on 2850 small inputs.
+Direct search for any set of the proposed threshold size that misses a target.
+Up to order 30 every target is checked. Above 30, representatives are 0 and, if 3 divides n, 1.
+n= 1   threshold= 2   targets= 1   nodes=1
+n= 2   threshold= 3   targets= 2   nodes=2
+n= 3   threshold= 4   targets= 3   nodes=3
+n= 4   threshold= 4   targets= 4   nodes=14
+n= 5   threshold= 5   targets= 5   nodes=17
+n= 6   threshold= 5   targets= 6   nodes=53
+n= 7   threshold= 5   targets= 7   nodes=140
+n= 8   threshold= 6   targets= 8   nodes=152
+n= 9   threshold= 7   targets= 9   nodes=166
+n=10   threshold= 7   targets=10   nodes=381
+n=11   threshold= 7   targets=11   nodes=818
+n=12   threshold= 7   targets=12   nodes=1723
+n=13   threshold= 7   targets=13   nodes=3480
+n=14   threshold= 8   targets=14   nodes=3474
+n=15   threshold= 9   targets=15   nodes=3553
+n=16   threshold= 9   targets=16   nodes=6747
+n=17   threshold= 9   targets=17   nodes=12505
+n=18   threshold=10   targets=18   nodes=12676
+n=19   threshold= 9   targets=19   nodes=42029
+n=20   threshold=11   targets=20   nodes=23153
+n=21   threshold=10   targets=21   nodes=72279
+n=22   threshold=12   targets=22   nodes=41297
+n=23   threshold=11   targets=23   nodes=122543
+n=24   threshold=13   targets=24   nodes=72089
+n=25   threshold=11   targets=25   nodes=359206
+n=26   threshold=14   targets=26   nodes=123623
+n=27   threshold=13   targets=27   nodes=341288
+n=28   threshold=15   targets=28   nodes=208607
+n=29   threshold=13   targets=29   nodes=927990
+n=30   threshold=16   targets=30   nodes=346945
+n=31   threshold=13   targets= 1   nodes=97371
+n=32   threshold=17   targets= 1   nodes=16238
+n=33   threshold=14   targets= 2   nodes=280916
+n=34   threshold=18   targets= 1   nodes=24300
+n=35   threshold=15   targets= 1   nodes=210855
+n=36   threshold=19   targets= 2   nodes=68145
+n=37   threshold=15   targets= 1   nodes=504085
+n=38   threshold=20   targets= 1   nodes=53192
+n=39   threshold=16   targets= 2   nodes=1424146
+n=40   threshold=21   targets= 1   nodes=77869
+n=41   threshold=17   targets= 1   nodes=1046384
+n=42   threshold=22   targets= 2   nodes=214186
+n=43   threshold=17   targets= 1   nodes=2391498
+n=44   threshold=23   targets= 1   nodes=163965
+n=45   threshold=19   targets= 2   nodes=4144845
+n=46   threshold=24   targets= 1   nodes=235829
+n=47   threshold=19   targets= 1   nodes=4794122
+n=48   threshold=25   targets= 2   nodes=638678
+n=49   threshold=19   targets= 1   nodes=10562042
+n=50   threshold=26   targets= 1   nodes=481203
+n=51   threshold=20   targets= 2   nodes=28917584
+n=52   threshold=27   targets= 1   nodes=682792
+n=53   threshold=21   targets= 1   nodes=20582068
+n=54   threshold=28   targets= 2   nodes=1827558
+n=55   threshold=23   targets= 1   nodes=18402009
+n=56   threshold=29   targets= 1   nodes=1358572
+n=57   threshold=22   targets= 2   nodes=118953666
+n=58   threshold=30   targets= 1   nodes=1905991
+n=59   threshold=23   targets= 1   nodes=83616956
+n=60   threshold=31   targets= 2   nodes=5053389
+PASS. 505 target checks. 311457408 nodes. All positive orders through 60 agree.
+This finite calculation is supplementary. The Lean proof does not call this search.

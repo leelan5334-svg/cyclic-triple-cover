@@ -1,0 +1,29 @@
+{
+  "commands": [
+    "tools/full.py",
+    "tools/review.py"
+  ],
+  "imports": [
+    "TripleCover.Answer",
+    "Composite.Answer",
+    "AllCritical.Answer",
+    "CyclicReview.Finish"
+  ],
+  "extra_paths": [
+    "problems/TripleCover/.build/review",
+    "problems/TripleCover/.build/full",
+    "problems/TripleCover/.build/composite"
+  ],
+  "backend": "prove",
+  "dependency_env": [],
+  "count": 125,
+  "checkers": [
+    "nanoda_bin",
+    "con-leche",
+    "con-ron",
+    "leanchecker",
+    "leanchecker-paranoid",
+    "lean4lean"
+  ],
+  "bounded": false
+}

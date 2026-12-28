@@ -1,0 +1,48 @@
+Lean 4.36.0 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9.
+Mathlib fc4f59e577feb1a4956671bc04ac18aaaf8cd842. All dependency pins matched.
+Empty initial extension directory. The base power proof is built separately.
+Composite/Period.lean  sha256 f10d5fe829afbbcc3d0f234370805210c9d29c70c840c02fc4650c572aa38945
+Composite/Quotient.lean  sha256 7d2eeb728b0c031862961f0c15d980cd67bc43983f037561468264d1f270a5c9
+'TripleCover.Sumset.fill_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TripleCover.Sumset.quotient_size' depends on axioms: [propext, Classical.choice, Quot.sound]
+Composite/Candidate.lean  sha256 61df56a6852df3aeed0e03300a2f3a12d8c93f014517afe663c3d06b23f0d0aa
+'TripleCover.Sumset.initial_candidate' depends on axioms: [propext, Classical.choice, Quot.sound]
+Composite/SliceBound.lean  sha256 097e1a4c0821b756e6073cc464024ec0a1d0ccbb6baeaba7d7d58e1df468bac6
+'TripleCover.Sumset.slice_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TripleCover.Sumset.outside_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+Composite/Kneser.lean  sha256 c714b21c56f3948680895706d67fbbb4a1f201d6c67140af65d5de4220e99dc7
+'TripleCover.Sumset.weak_kneser' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TripleCover.Sumset.kneser' depends on axioms: [propext, Classical.choice, Quot.sound]
+Composite/KTrios.lean  sha256 8d81031860dceeb3212940af198c8d19be41fc0c244bf4487f4d8a1f5e1634c0
+'TripleCover.Sumset.saturated_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TripleCover.Sumset.expand_middle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TripleCover.Sumset.expand_last' depends on axioms: [propext, Classical.choice, Quot.sound]
+Composite/Locked.lean  sha256 198b00d761a252819a5a2a61ef6ae27d369a7e0bc5b2d0022d42599b22785fc8
+'TripleCover.Sumset.locked' depends on axioms: [propext, Classical.choice, Quot.sound]
+Composite/Orbits.lean  sha256 a9f3fd0c2b07585dcf5e80467516139312717d756ccd2d03c27673368f5e6d29
+'TripleCover.Sumset.reflect_impossible' depends on axioms: [propext, Classical.choice, Quot.sound]
+Composite/ReflectLift.lean  sha256 27e9dacb15c63ccf44d8b5647badfd605be06e198046bcb7225c765ee14f06ef
+'TripleCover.Sumset.three_spare' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TripleCover.Sumset.lift_xyy' depends on axioms: [propext, Classical.choice, Quot.sound]
+Composite/Critical.lean  sha256 0842b3b78bb91b8aa12db2f437e70837a45ef55b8604eb1a9650ee7575639f67
+'TripleCover.Sumset.critical' depends on axioms: [propext, Classical.choice, Quot.sound]
+Composite/OddUpper.lean  sha256 146a034e428f4ecefded623ec251eeb7d463dbca0c0346fcc6ab8fed6c21380a
+'TripleCover.Composite.odd_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+Composite/Witnesses.lean  sha256 40a33b2027285439e7f046f3eca01685aa2e1d745a24a70ffc0c2847a0d1886e
+'TripleCover.Composite.fails_interval' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TripleCover.Composite.fails_fifteen' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TripleCover.Composite.fails_index' depends on axioms: [propext, Classical.choice, Quot.sound]
+Composite/OddAnswer.lean  sha256 a6da73425aead64046f94563b0e4b2f9427e58029a62b34fdae30f319b374141
+'TripleCover.Composite.bonus_fails' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TripleCover.Composite.odd_threshold' depends on axioms: [propext, Classical.choice, Quot.sound]
+Composite/EvenCount.lean  sha256 a945ed66a83be86827177a3a4b8048d62377d6d1387bd70e66bd5a1a3db9089a
+'TripleCover.Composite.same_multiple' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TripleCover.Composite.almost_full' depends on axioms: [propext, Classical.choice, Quot.sound]
+Composite/Even.lean  sha256 31291008f11feed86ffe6f5d69304ab9437dda6d8542d4bf0662d7819fb58ee5
+'TripleCover.Composite.even_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TripleCover.Composite.even_threshold' depends on axioms: [propext, Classical.choice, Quot.sound]
+Composite/Answer.lean  sha256 2811a4d27b2ccc9da3e5f14f7e21573382b38bcb8e24de46b2f25231c96e629e
+'TripleCover.Composite.divisible_three' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TripleCover.Composite.threshold_three' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TripleCover.Composite.threshold_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS. Rebuilt 16 modules and audited 28 declarations.

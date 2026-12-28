@@ -1,0 +1,15 @@
+Restricted three-sums in all finite cyclic groups. Lean 4.36.0.
+33 powers + 28 multiples of 2 or 3 + 55 general results + 9 independent checks.
+Exported roots 125. Every root is a theorem with a proof.
+Export format 3.1.0. Lean 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9.
+Export 333c1cd580cdfc16ee3a2a38e305608a0361810c3e5edddd1cdef9e3c4d1cc9c (SHA-256), 103053830 bytes, 1964747 records.
+Counts including dependencies {'axiom': 3, 'ctors': 573, 'def': 4511, 'opaque': 2, 'quot': 4, 'recs': 510, 'thm': 11631, 'types': 508}.
+Axioms in export: Classical.choice, Quot.sound, propext.
+Each command below uses the identical local proof-term export on Windows.
+PASS nanoda_bin, exit 0, 4.7 s. Binary SHA-256 a76bed8bc1091842ea7f85996464687ca3945edc6f8194237bf6963503d2d31b.
+PASS con-leche, exit 0, 4.0 s. Binary SHA-256 5dc6d10f2608e217464b92fbcf823dbff3fc82f80f2610654da5d0b5f58e8538.
+PASS con-ron, exit 0, 6.1 s. Binary SHA-256 d9cfda21442da3b5151da9387cecf7ab64ff6a82cede8f6689a36ab92d204f74.
+PASS leanchecker, exit 0, 14.6 s. Binary SHA-256 51f6b4098bb0d5b4a4de5c5f8501fac0c53d7236137b3f32d56b7e2717d05853.
+PASS leanchecker-paranoid, exit 0, 14.7 s. Binary SHA-256 982581199b1b464b227d78eabcd3ff840aa365a15b264afc9a87448eb2b46c37.
+PASS lean4lean, exit 0, 20.3 s. Binary SHA-256 fd62cbb629b07e0b6a41d1fca2b3fcdfeb69ee6f69055ec891bb0842396011df.
+PASS. All six executables accepted the same 125-root export.

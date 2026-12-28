@@ -1,0 +1,24 @@
+[research/direct_count.py]
+n=9, k=6, subsets=84, critical=3, affine orbits=1
+omitting 0: 1, omitting 1: 0. None at size 7.
+  size    3, missing [6], representative (0, 1, 3, 4, 6, 7)
+Direct labelled check: 84 subsets accounted for, 3 exceptions, each omits a single residue.
+n=27, k=12, subsets=17383860, critical=27, affine orbits=1
+omitting 0: 3, omitting 1: 0. None at size 13.
+  size   27, missing [18], representative (0, 1, 2, 3, 9, 10, 11, 12, 18, 19, 20, 21)
+Direct labelled check: 17383860 subsets accounted for, 27 exceptions, each omits a single residue.
+PASS two independent counts; all one-element extensions cover.
+
+[research/profiles81.py]
+min pair sums [0, 0, 1, 3, 5, 7, 9, 9, 9, 9] single-fibre maxima 5 5
+eligible before pair tests 10969 survivors [(6, 3, 3, 3, 3, 3, 3, 3, 3)]
+explicit candidates 81 omitting 0 9
+PASS. Conditional on the core lemma only: 243 critical sets, one affine orbit.
+
+[research/full81.py]
+target 0 profiles 4 [(2, 4, 4, 2, 4, 4, 2, 4, 4), (3, 3, 4, 3, 3, 4, 3, 3, 4), (3, 4, 3, 3, 4, 3, 3, 4, 3), (6, 3, 3, 3, 3, 3, 3, 3, 3)]
+target 1 profiles 0 []
+remaining profiles [(6, 3, 3, 3, 3, 3, 3, 3, 3)]
+enumerated candidates 81 missing zero 9 all critical sets 243
+PASS order 81. One affine orbit, all 243 sets have a unique omitted value.
+

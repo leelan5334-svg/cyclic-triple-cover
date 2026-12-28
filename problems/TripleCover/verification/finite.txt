@@ -1,0 +1,19 @@
+PASS. 1993 moduli from 11 to 3000 compared with the prime-divisor form of Proposition 15.
+PASS. 495 lower witnesses. Tested every pair and its only possible complement.
+Z/3: threshold 4, all 3 targets, 3 search nodes.
+Z/9: threshold 7, all 9 targets, 166 search nodes.
+Z/12: threshold 7, all 12 targets, 1723 search nodes.
+Z/14: threshold 8, all 14 targets, 3474 search nodes.
+Z/15: threshold 9, all 15 targets, 3553 search nodes.
+Z/16: threshold 9, all 16 targets, 6747 search nodes.
+Z/18: threshold 10, all 18 targets, 12676 search nodes.
+Z/20: threshold 11, all 20 targets, 23153 search nodes.
+Z/21: threshold 10, all 21 targets, 72279 search nodes.
+Z/22: threshold 12, all 22 targets, 41297 search nodes.
+Z/24: threshold 13, all 24 targets, 72089 search nodes.
+Z/26: threshold 14, all 26 targets, 123623 search nodes.
+Z/27: threshold 13, all 27 targets, 341288 search nodes.
+Z/28: threshold 15, all 28 targets, 208607 search nodes.
+Z/30: threshold 16, all 30 targets, 346945 search nodes.
+PASS. 285 direct target checks, without a quotient or a sumset theorem.
+These are finite cross-checks. The universal statements are proved separately in Lean.

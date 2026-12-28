@@ -1,0 +1,722 @@
+% Compile with Tectonic or XeLaTeX. The vector figure is supplied.
+\documentclass[11pt,a4paper]{article}
+\usepackage[a4paper,top=25mm,bottom=25mm,left=26mm,right=26mm,
+ headheight=14pt,headsep=8mm,footskip=13mm]{geometry}
+\usepackage{lmodern,amsmath,amssymb,amsthm,xcolor,fancyhdr,microtype,graphicx}
+\usepackage[unicode,colorlinks]{hyperref}
+\definecolor{accent}{HTML}{086962}
+\definecolor{ink}{HTML}{193345}
+\definecolor{quiet}{HTML}{526774}
+\hypersetup{pdftitle={The restricted three-critical number of a cyclic group},
+ pdfauthor={},pdfsubject={Distinct three-term sums for all positive cyclic orders},
+ linkcolor=accent,citecolor=accent,urlcolor=accent}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\color{quiet}\scshape Restricted three-term sums}
+\fancyhead[R]{\small\color{quiet}\nouppercase{\leftmark}}
+\renewcommand{\sectionmark}[1]{\markboth{#1}{}}
+\renewcommand{\headrulewidth}{0.3pt}
+\fancyfoot[C]{\small\color{quiet}\thepage}
+\fancypagestyle{opening}{\fancyhf{}\renewcommand{\headrulewidth}{0pt}%
+  \fancyfoot[C]{\small\color{quiet}\thepage}}
+\setlength{\parindent}{1.3em}
+\linespread{1.07}
+\setlength{\parskip}{2pt}
+\setlength{\abovedisplayskip}{7pt plus 1pt minus 2pt}
+\setlength{\belowdisplayskip}{7pt plus 1pt minus 2pt}
+\setlength{\abovedisplayshortskip}{3pt plus 1pt}
+\setlength{\belowdisplayshortskip}{5pt plus 1pt}
+\emergencystretch=1.4em
+\widowpenalty=9500
+\clubpenalty=9500
+\raggedbottom
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\floor}[1]{\left\lfloor #1\right\rfloor}
+\newcommand{\sat}{\operatorname{sat}}
+\newcommand{\ssat}{\operatorname{ssat}}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\abs}[1]{\lvert #1\rvert}
+\newcommand{\stage}[1]{\par\medskip\noindent\textbf{#1.}\enspace}
+
+\newcommand{\G}[1]{\mathbb Z/#1\mathbb Z}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Fp}{\mathbb F_p}
+\newcommand{\crit}{\widehat\chi}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\Set}[1]{\{#1\}}
+\newcommand{\deficit}{\sigma}
+\newcommand{\Stab}{\operatorname{Stab}}
+\newcommand{\zz}{\overline{0}}
+\begin{document}
+\thispagestyle{opening}
+\noindent{\small\color{accent}\bfseries RESEARCH NOTE}\hfill
+{\small\color{quiet}\sffamily Working draft \enspace / \enspace 27 December 2026}\par
+\vspace{3pt}\noindent{\color{accent}\rule{\linewidth}{1.05pt}}\par
+\vspace{8pt}\noindent{\fontsize{22}{26}\selectfont\color{ink}\bfseries
+The restricted three-critical number\\[2pt]of a cyclic group\par}\vspace{12pt}
+\begin{list}{}{\setlength{\leftmargin}{1.5em}\setlength{\rightmargin}{1.5em}%
+  \setlength{\topsep}{0pt}\setlength{\parsep}{0pt}}
+\item\relax\small\noindent\textcolor{accent}{\textbf{Abstract.}}\enspace
+We determine the least size that forces every residue modulo $n$ to be
+a sum of three pairwise distinct elements. The formula gives equality
+in Proposition 15 of Bajnok, as proposed in his Conjecture 17. For odd
+composite orders we count the levels of the fibers of a prime-order
+kernel. A sumset estimate either bounds three levels at once or confines
+the support to a collection of cosets. In the latter case only one coset
+requires an inductive bound. The accompanying Lean development also checks
+a single divisor formula for every positive order.
+\end{list}
+
+\section{The result}
+Write $G_n=\Z/n\Z$ and let $\Sigma_3(A)$ consist of the sums of the
+three-element subsets of $A\subseteq G_n$. Put
+\[
+ f(n)=\max\{\abs A:A\subseteq G_n,\ \Sigma_3(A)\ne G_n\},
+ \qquad \crit(n)=f(n)+1.
+\]
+Thus $\crit(n)$ is the least $m$ for which every set of size at least $m$
+has all residues as restricted three-term sums.
+
+\begin{theorem}\label{main}
+Let $n\ge11$. If $n$ has a prime divisor congruent to $2$ modulo $3$,
+let $p$ be the least such prime. Then
+\[
+ \crit(n)=\frac{n}{p}\cdot\frac{p+1}{3}+
+ \begin{cases}
+ 3& n=p\ \mbox{or}\ n=15,\\
+ 2& n=3p,\ p\ne5,\\
+ 1& \mbox{otherwise}.
+ \end{cases}
+\]
+If there is no such prime, then
+\[
+ \crit(n)=\floor{n/3}+
+ \begin{cases}4&9\mid n,\\3&9\nmid n.\end{cases}
+\]
+\end{theorem}
+\noindent
+Bajnok \cite[Proposition~15 and Conjecture~17]{Baj} gave the lower bounds
+and posed the equality question. His paper treats prime and even orders
+and reports computations through $50$. The corrigendum \cite{Err}
+concerns other statements. Han and Ren \cite[Theorem~1.4]{HR} obtain an
+asymptotic threshold for short restricted sums in finite abelian groups.
+Here the aim is an exact count for three summands in cyclic groups.
+
+For example, $\crit(3^r)=3^{r-1}+4$ for $r\ge3$. The adjustment for a prime order differs from that for three times the
+same prime. In particular $\crit(15)=9$
+and $\crit(33)=14$. Section~\ref{final} gives the all-order version.
+\newpage
+\linespread{1.22}\selectfont
+\setlength{\parskip}{3.5pt}
+\section{Lower bounds and local estimates}
+\label{local}
+We record witnesses for the lower bounds so that the argument can be
+read independently of the conjecture. Intervals below are projected
+from the integers.
+
+\stage{Intervals}
+For $n\ge4$, take $A=\{0,\ldots,m-1\}$ with $m=\floor{(n+7)/3}$.
+The sum of any three distinct terms lies between $3$ and
+$3m-6\le n+1$. Hence $2$ is missing. This deals in particular with
+prime orders and with orders having only prime factors congruent to
+$1$ modulo $3$.
+
+\stage{An index congruent to two}
+If $d=3j+2$ divides $n$, take all preimages of $\{0,\ldots,j\}$
+under reduction modulo $d$. This gives $n(j+1)/d$ elements. Even the
+unrestricted triple sum misses $d-1$ modulo $d$.
+
+\stage{An index divisible by three}
+If $n=3q$ and $q=3d$, take the full inverse image of
+$\{0,\ldots,d\}$ modulo $q$. The size is $3(d+1)=q+3$. To sum to $2q$
+the three representatives in $[0,d]$ would have to sum to $0$ or $q$.
+They would all be $0$ or all be $d$. Distinctness then forces all three
+lifts of that representative, whose sum in $G_{3q}$ is $0$ or $q$.
+Thus $2q$ is missing.
+
+\stage{Order fifteen}
+The eight residues $1,2,4,7,8,11,13,14$ miss zero. This follows by
+checking the complement of each pair. These constructions give all
+the lower bounds of Theorem~\ref{main}.
+
+\subsection*{When do three fibers cover a residue?}
+Write $n=pq$, where $p\ge5$ is prime. For $x\in G_q$ let $a_x$ count
+the elements of $A$ over $x$. If a target upstairs is missing, write
+$t$ for its image. For $x+y+z=t$ with all three fibers nonempty,
+\begin{equation}\label{localineq}
+\begin{array}{rll}
+ a_x+a_y+a_z&\le p+1 & x,y,z\ \mbox{pairwise distinct},\\
+ 2a_x+a_z&\le p+3 & x=y\ne z,\\
+ 3a_x&\le p+7 & x=y=z .
+\end{array}
+\end{equation}
+To see this, translate each fiber to the kernel, identified with $\Fp$.
+Changing the representative only changes the required sum in the kernel.
+For three different fibers apply Cauchy-Davenport twice. For a repeated
+fiber of size $a$, the restricted two-sum has size at least
+$\min(p,2a-3)$ by Dias da Silva and Hamidoune \cite{DH}. Add the third
+fiber by Cauchy-Davenport. When $a=1$ the inequality is automatic.
+For a single fiber use the restricted three-sum bound $\min(p,3a-8)$.
+Section~\ref{polynomial} gives a direct proof of the needed covering
+statements.
+\newpage
+\section{Three sets in a quotient}\label{quot}
+Let $X,Y,W$ be nonempty subsets of a finite abelian group $G$ of order
+$q$. Suppose $t\notin X+Y+W$ and
+\[
+ |X|+|Y|+|W|=q+\sigma,\qquad \sigma>0.
+\]
+Let $H=\Stab(X+Y+W)$, the subgroup of translations preserving the
+sumset. Write $h=|H|$, $m=q/h$. Denote the images in $G/H$ by $P,Q,T$
+respectively. A bar over an element denotes its image.
+
+\begin{lemma}\label{critical}
+We have $m>1$ and
+\begin{align}
+ |P|+|Q|+|T|&=m+1,\label{number}\\
+ |P+Q|&=|P|+|Q|-1,\qquad
+ \bar t-(P+Q)=(G/H)\setminus T,\label{complement}\\
+ (h|P|-|X|)+(h|Q|-|Y|)+(h|T|-|W|)&=h-\sigma.\label{missing}
+\end{align}
+The second identity holds with the roles permuted.
+\end{lemma}
+\begin{proof}
+The sumset is nonempty and proper. It is a union of $H$-cosets, so
+$\bar t$ is missing and $P+Q+T$ has trivial stabilizer. Any period of
+$P+Q$ would be a period of the three-fold sum. By Kneser's theorem
+\cite{DeVos},
+\[
+ |P|+|Q|-1\le |P+Q|\le m-|T|.
+\]
+On the other hand $h(|P|+|Q|+|T|)\ge q+\sigma>q$. All the bounds
+must therefore be tight. Subtracting the original sizes gives
+\eqref{missing}.
+\end{proof}
+
+\stage{Lifting rule}
+Fix an actual element $w$ with $\bar w\notin T$. By \eqref{complement}
+choose $i\in P$, $j\in Q$ with $i+j+\bar w=\bar t$. Reflect the $Y$-fiber
+over $j$ by $y\mapsto t-w-y$. Its image and the $X$-fiber over $i$
+are in the same $h$-element coset. Their sizes sum to at least
+$h+\sigma$ by \eqref{missing}. There are at least $\sigma$ ordered
+choices of $x,y$ with $x+y+w=t$. The two sets used for this count must
+come from two different positions of the list $X,Y,W$, even if the
+sets themselves happen to coincide.
+
+\stage{Avoiding coincidences}
+In a group of odd order, among the choices with $x+y=t-w$, at most one
+has $x=y$. At most one has $x=w$ and at most one has $y=w$. Consequently
+two choices suffice for $x\ne y$, and four suffice for all three
+elements to be distinct. We will also need the boundary case of three
+choices.
+\newpage
+\section{Two boundary estimates}\label{boundary}
+\begin{lemma}\label{unique}
+If $t$ has exactly one ordered representation from $X,Y,W$, then
+$|X|+|Y|+|W|\le|G|+2$.
+\end{lemma}
+\begin{proof}
+Translate each set by the negative of its term in the representation.
+The unique representation of zero is now $(0,0,0)$. Induct on $|Y|$.
+For $Y=\{0\}$ we have $X\cap(-W)=\{0\}$, which suffices.
+Otherwise choose $b\in Y\setminus\{0\}$. Some $e\in X$ has $b+e\notin X$,
+since closure under adding $b$ would imply $-b\in X$. Put
+\[
+ X'=X\cup(Y+e),\qquad Y'=\{y\in Y:y+e\in X\}.
+\]
+Both sets contain zero, their total size is unchanged, and $|Y'|<|Y|$.
+A representation using a new first element $y+e\notin X$ and a second
+element $v\in Y'$ gives an old representation with first two entries
+$v+e,y$. Here $y\ne0$, a contradiction. The induction applies.
+\end{proof}
+
+\begin{lemma}\label{reflect}
+Let $\gcd(q,30)=1$. In $G_q$ suppose $\varnothing\ne Y\subseteq X\subseteq U$
+and $t-a-b\in U$ for all $a,b\in Y$. If $|X|+|Y|\ge |U|+3$, there are
+pairwise distinct $x\in X$, $y,a\in Y$ with $x+y+a=t$.
+\end{lemma}
+\begin{proof}
+Fix $a\in Y$. The intersection $X\cap(t-a-Y)$ has at least three
+elements. If the conclusion fails, $x=a$, $y=a$ and $x=y$ must each
+exclude a different element. The intersection has size exactly three
+and the union of the two sets is $U$. Writing $D=U\setminus X$ and
+$F(a)=t-2a$, we obtain for every $a\in Y$
+\[
+ F(a)\in Y,\qquad F(a)\ne a,\qquad |Y|=|D|+3,\qquad t-a-D\subseteq Y.
+\]
+Put $d=F(a)-a$. The first five iterates starting with $a$ are
+$a,a+d,a-d,a+3d,a-5d$. Each nonzero difference of coefficients divides
+$120$. Since $d\ne0$ and $\gcd(q,120)=1$, the five points are distinct.
+
+Thus $D$ has at least two elements. Composing the reflections for
+$c,e\in D$ shows that $Y+(c-e)\subseteq Y$. Any nonzero such difference
+has order at least seven, so $|Y|\ge7$.
+
+Fix $c\in D$, $a\in Y$, and put $v=t-a-c\in Y$. Since $2|D|>|Y|$,
+the two subsets $t-a-D$ and $t-v-D$ of $Y$ intersect. Hence
+$a-v\in D-D$. Translation invariance now gives
+$F(a)+(a-v)=c\in Y$, contradicting $Y\cap D=\varnothing$.
+\end{proof}
+\newpage
+\section{Odd multiples of three}\label{third}
+Write $n=3q$ with $q$ odd and $n\ge11$. Define
+\[
+ b=\max(\{2\}\cup\{3:3\mid q\ \mbox{or}\ q=5\}
+ \cup\{q/d:d\mid q,\ d\equiv2\pmod3\}).
+\]
+We prove $f(3q)\le q+b$. The constructions of Section~\ref{local}
+attain this value. The least divisor congruent to $2$ modulo $3$, if
+present, is prime. Otherwise one of its prime factors would be a smaller
+such divisor. For $q=p$ the maximum is 2 unless $q=5$, and for $q>p$
+the odd index $q/p$ is at least 3. Thus this expression agrees with
+Theorem~\ref{main}.
+
+Suppose a set $A$ of size at least $q+b+1$ misses $u$. Write $t=u\bmod q$.
+Let $X,Y,W\subseteq G_q$ be the residues with at least one, two, three
+lifts in $A$, respectively. Then
+\[
+ W\subseteq Y\subseteq X,\qquad |X|+|Y|+|W|=|A|.
+\]
+There is no pairwise distinct representation of $t$ from $X,Y,Y$.
+Indeed, after fixing the first lift, two subsets of size at least two
+in a three-element coset must intersect after reflection. Nor is there
+a representation from $X,X,W$ with the two $X$ terms different.
+A full fiber supplies any last lift, and two distinct terms from a full
+fiber give every possible sum in the relevant coset. It also follows
+that a representation from $X,Y,W$ must be diagonal. If the first two
+terms alone agree, choose two distinct lifts there and complete in $W$.
+
+If $b=2$, then $\gcd(q,30)=1$. If $W$ were empty, $Y$ would be nonempty
+and Lemma~\ref{reflect} with $U=G_q$ would give a contradiction for
+$b=2$. For $b\ge3$ the four-choice argument of Section~\ref{quot}
+suffices instead.
+
+\stage{Removing diagonals}
+For a possible diagonal $w\in W$ with $3w=t$, take a lift $a$. The
+sum of the three lifts is $3a$. Thus $3a-u$ is a nonzero element of
+the kernel, and distinct $w$ give distinct differences. There are at
+most two diagonals, and at most one when $b=2$ since $3\nmid q$.
+If any exist, delete all but one of their roots from $W$. The size
+sum is still at least $q+3$, contradicting Lemma~\ref{unique}.
+
+\stage{Forcing equality}
+Apply Lemma~\ref{critical} to $X,Y,W$, with $\sigma\ge b+1$.
+If $P\ne Q$, fix a point of $X$ over $P\setminus Q$ and lift the
+other two terms from $X,W$. Two choices suffice, a contradiction.
+If $Q\ne T$, fix a $Y$ term over $Q\setminus T$ and lift from $X,Y$.
+Four choices suffice. If only three are available and all fail, the
+two collisions with the fixed point force all three cosets to be the
+same coset $U$. Now $b=2$ and Lemma~\ref{reflect} applies to $X\cap U$
+and $Y\cap U$. Hence $P=Q=T$. But $3|P|=m+1$ gives $m\equiv2\pmod3$
+and $h=q/m\le b$, contradicting $h\ge\sigma$.
+\newpage
+\section{Orders coprime to six}\label{levels}
+We prove the remaining odd cases by strong induction. For a prime
+the last inequality of \eqref{localineq} gives $f(p)\le\floor{(p+7)/3}$.
+We include the primes $5$ and $7$ in the induction. For composite $n$,
+if a prime divisor is $2$ modulo $3$, take the least such prime $p$.
+Otherwise take any prime factor. Write
+\[
+ n=pq,\qquad p=3k+c,\qquad c\in\{1,2\},\qquad q\ge5 .
+\]
+Let $A$ miss a target and let $t$ denote its image in $G_q$. Retain
+the weights of Section~\ref{local} and put
+\[
+ X_i=\{x:a_x\ge i\},\qquad s_i=|X_i|,\qquad
+ M=\max_x a_x,\qquad |A|=\sum_{i=1}^p s_i.
+\]
+To measure the possible effect of a quotient, put
+\[
+ D=\max(\{0\}\cup\{q/d:d\mid q,\ d\equiv2\pmod3\}).
+\]
+For $D=0$ write $q=3l+1$. For $D>0$ we have $c=2$ and $D=q/p'\le q/p$,
+where $p'$ is the least prime divisor of $q$ congruent to $2$ modulo $3$.
+
+\stage{Bounds on high levels}
+If $B\subseteq G_q$ has no unrestricted representation of $t$ from
+$B,B,B$, then $3|B|\le q+D$. Indeed, if $3|B|>q+D$, applying
+\eqref{number} to three copies of $B$ would give $m\equiv2\pmod3$ and
+$\sigma\le h\le D$. If only diagonals are possible, there is at most
+one since $3\nmid q$. Lemma~\ref{unique} gives $3|B|\le q+\max(2,D)$.
+When $D=1$ we have $q\equiv2\pmod3$, so $3|B|\le q+1$ in this case.
+
+By \eqref{localineq} the level $X_{k+2}$ allows at most a diagonal.
+When $c=1$, $X_{k+3}$ allows none and $X_{k+1}$ has no representation
+using three distinct positions. Applying induction to the last set gives
+\begin{equation}\label{middle}
+\begin{array}{ll}
+ c=1:&s_{k+1}\le l+2,\quad s_{k+2}\le l+1,\quad s_{k+3}\le l,\\
+ c=2,\ D=0:&3s_{k+2}\le q+2,\\
+ c=2,\ D>0:&3s_{k+2}\le q+D .
+\end{array}
+\end{equation}
+
+\stage{Grouping the levels}
+Set $b=2k+c+1$. For each $1\le i\le k-1$ form the triple of indices
+$(i,b-i,p+1-i)$. These disjoint triples leave exactly the indices
+\[
+ k,\ k+1,\ \ldots,\ k+c+1,\ b .
+\]
+When $k=1$ all the indices are in this last group.
+\newpage
+\section{Bounding a triple of levels}\label{packets}
+
+\begin{center}
+\includegraphics[width=.96\linewidth]{levels.pdf}
+\end{center}
+\vspace{-4pt}
+{\small\noindent\textcolor{accent}{\textbf{Figure 1.}}\enspace
+The numbers are level indices. Each letter other than M occurs three
+times. For example, at $p=13$ the first triple is $(1,9,13)$ and the
+four remaining levels are $4,5,6,10$.\par}
+
+\begin{lemma}\label{packet}
+For $1\le i\le k-1$, set $j=b-i$ and $w=p+1-i$. Then
+\[
+ s_i+s_j+s_w\le q+D.
+\]
+The only possible exception has $D=0$, $i\le2$ and $s_i+s_j+s_w=q+1$.
+In that event $s_{i+1}\le l$.
+\end{lemma}
+\begin{proof}
+The local estimates \eqref{localineq} give
+\begin{align}
+ t&\notin X_i+X_j+X_j,\qquad t\notin X_i+X_j+X_w,\label{packa}\\
+ t&\notin X_i+X_{i+1}+X_w.\label{packb}
+\end{align}
+For the first line use $i+2j\ge p+4$, $3j\ge p+8$, and $w\ge j$.
+For the second, the sum of three distinct weights is at least
+$2i+1+w\ge p+3$. Repeating the first two positions gives at least
+$2(i+1)+w\ge p+4$. Repeating the last position gives at least
+$i+2w\ge p+4$. A triple repetition is excluded by $3w\ge p+8$.
+Also any representation from $X_i,X_i,X_w$ must repeat the first two
+positions since $2i+w=p+1+i$. For $i\ge3$ even that is impossible.
+
+If $X_w$ is empty, fixing a term in $X_j$ in \eqref{packa} gives
+$s_i+s_j\le q$ when $X_j\ne\varnothing$. An empty $X_j$ is immediate.
+Now let $X_w\ne\varnothing$ and suppose the total
+is $q+\sigma>q$ and apply Lemma~\ref{critical} to $X_i,X_j,X_w$.
+We have $P\supseteq Q\supseteq T$. If $Q\ne T$, fix a point of $X_j$
+over $Q\setminus T$ and lift from $X_i,X_j$, contradicting
+\eqref{packa}. Thus $Q=T$.
+
+If $P\ne Q$, fix a point of $X_i$ over $P\setminus Q$ and lift from
+$X_i,X_w$. The forced repetition implies $\sigma=1$ and $i\le2$.
+Moreover \eqref{packb} forces the image of $X_{i+1}$ inside $Q$ by
+the same lifting rule. Since $|P|+2|Q|=m+1$, we obtain $3|Q|\le m$
+and $s_{i+1}\le\floor{q/3}$. Finally, if $P=Q=T$, then $3|P|=m+1$,
+whence $\sigma\le h\le D$.
+\end{proof}
+\newpage
+\section{Concentration and descent}\label{desc}
+Retain $b=2k+c+1$. Suppose that $M\ge b$ and
+\begin{equation}\label{excess}
+ s_k+s_{k+1}+s_b=q+\sigma,\qquad \sigma\ge2.
+\end{equation}
+The levels $X_k,X_{k+1},X_b$ admit no representation of $t$. For
+different positions the total weight is at least $2k+1+b=p+k+2$.
+If the first two positions agree the total is at least $2(k+1)+b
+=p+k+3\ge p+4$. For a repeated last position use $k+2b\ge p+4$,
+and for three equal positions use $3b\ge p+8$.
+
+Apply Lemma~\ref{critical} to these three levels. For a representation
+from $X_k,X_k,X_b$ the first two positions must agree, by
+$2k+b\ge p+2$ and $k+2b\ge p+4$. If $P\ne Q$, fix a point of $X_k$
+above $P\setminus Q$. Two lifts from $X_k,X_b$ suffice to avoid the
+forced repetition. Hence
+\begin{equation}\label{shape}
+ P=Q\supseteq T,\qquad 2|P|+|T|=m+1,\qquad
+ \bar t-(P+P)=(G_q/H)\setminus T .
+\end{equation}
+
+\stage{The whole support}
+In fact the image of $X_1$ lies in $P$. If $u\in X_1$ projects outside
+$P=Q$, lift the other two positions from $X_k,X_b$. They can be chosen
+different by $\sigma\ge2$, and both project inside $P$, so both differ
+from $u$. This violates \eqref{localineq}, since $1+k+b=p+2$.
+
+\stage{An extra constraint for $c=2$}
+If $\sigma\ge4$, the image of $X_{k+3}$ lies in $T$. Otherwise fix a point
+above its complement and lift from $X_k,X_{k+1}$. Four choices give
+three different positions with total weight at least
+$k+(k+1)+(k+3)=p+2$, again impossible.
+
+\stage{One remaining coset}
+Suppose $m=3L+1$ and $|P|=L+1$. Then $|T|=L$, and there is a
+representation of $\bar t$ from $P,P,P$, since $|P+P|+|P|=m+1$.
+None of its entries can lie in $T$. Thus $P\setminus T=\{v\}$ and
+$3v=\bar t$.
+
+Upstairs, the inverse image of $v$ is a coset of a cyclic subgroup of
+order $ph$. Translating this coset to the subgroup shifts the missing
+target into it since $3v=\bar t$. The other $L$ cosets contribute at
+most $Lph$ terms. We have proved
+\begin{equation}\label{descending}
+ |A|\le Lph+f(ph).
+\end{equation}
+Here $1<m$ and $h\ge2$, so $ph$ is a smaller composite order. For $c=1$
+the right side is $(n+5)/3$ by induction. For $c=2$, $p$ is still the
+least prime divisor congruent to two modulo three. The right side is
+$Lph+(k+1)h\le(k+1)q$.
+\newpage
+\section{All prime factors are one modulo three}\label{one}
+Here $p=3k+1$, $q=3l+1$ and $k,l\ge2$. We seek
+$|A|\le pl+k+2=kq+l+2=(n+5)/3$.
+
+\stage{Pairing about a largest fiber}
+Fix $x$ with $a_x=M$ and pair every $y$ with $z=t-x-y$.
+Both $y$ and $z$ run over the whole group. For a general $p\ge5$ put
+$B=\max(M,p+1-M)$. If one of the two fibers is empty, or if the
+three positions are distinct, \eqref{localineq} gives $a_y+a_z\le B$.
+For two coincident positions add at most $2$. The three possibilities
+$x=y$, $x=z$, $y=z$ each occur for only one $y$. If $3x=t$, these
+three exceptions coalesce, with a single possible excess of $6$.
+Therefore
+\begin{equation}\label{pair}
+ 2|A|\le q\max(M,p+1-M)+6 .
+\end{equation}
+
+If $M\le k+1$, use $|A|\le kq+s_{k+1}$ and \eqref{middle}.
+For $k+2\le M\le2k$, \eqref{pair} gives $|A|\le kq+3$.
+We may assume $M\ge2k+1$.
+
+\stage{The four remaining levels}
+If an exception in Lemma~\ref{packet} occurs, the four remaining levels
+all have size at most $l$. There are at most two exceptional triples,
+so $|A|\le(k-1)q+2+4l\le pl+k+2$.
+
+Suppose then that every triple contributes at most $q$ and that $A$
+exceeds the desired bound. Here $b=2k+2$. Subtracting the contributions
+from the $k-1$ triples shows that
+\[
+ s_k+s_{k+1}+s_{k+2}+s_b\ge4l+4 .
+\]
+By \eqref{middle} we obtain
+\begin{equation}\label{onec}
+ s_k+s_b\ge2l+1,\qquad s_k+s_{k+1}+s_b\ge q+2.
+\end{equation}
+
+If $M=b-1$ then $s_b=0$. Fix $w$ of weight $M$. There are at least
+$2s_k-q\ge l+1$ pairs from $X_k,X_k$ summing to $t-w$, so choose one
+with unequal terms. If all positions are distinct use $2k+M\ge p+2$.
+If $w$ coincides with one, use $k+2M\ge p+4$. Both contradict
+\eqref{localineq}, including when $p=7$.
+
+Thus $M\ge b$. Section~\ref{desc} applies. Write $m=3L+1$, since $m\mid q$.
+By \eqref{shape} we have $|P|=L+\rho$, $|T|=L+2-2\rho$ with $\rho\ge1$.
+If $\rho\ge2$ then $s_k+s_b\le2Lh<2l+1$, contradicting \eqref{onec}.
+Therefore $\rho=1$ and \eqref{descending} completes this case.
+\newpage
+\section{A prime factor is two modulo three}\label{two}
+Now $p=3k+2$ is the least such factor. Our goal is $|A|\le(k+1)q$.
+This holds if $M\le k+1$. For $k+2\le M\le2k+1$,
+\eqref{pair} gives $2|A|\le(2k+1)q+6$. Since $q\ge5$ and $|A|$ is an
+integer, this suffices.
+
+\stage{The endpoint $M=2k+2$}
+Fix a largest fiber as in Section~\ref{one}. As long as the three
+positions do not all coincide, $a_y+a_z\le M$, using
+$p+3-M=k+3\le M$ for two equal positions. For $k\ge2$ a largest
+fiber cannot be at a point with $3x=t$, as $3M\ge p+8$.
+For $k=1$ choose a largest fiber away from that point if possible.
+Otherwise $p=5$ and the unique largest fiber has size four at $3x=t$.
+For $y\ne x$ the other two fibers have sum at most two when both
+are nonempty, and at most three in any event. Hence
+$2|A|\le8+3(q-1)\le4q$. This settles the endpoint.
+
+\stage{The five remaining levels}
+Assume $M\ge b=2k+3$. If $D=0$ and an exception in
+Lemma~\ref{packet} occurs, $|A|\le(k-1)q+2+5l\le(k+1)q$.
+In all other cases the triples together contribute at most
+$(k-1)(q+D)$. Define $\sigma$ by $s_k+s_{k+1}+s_b=q+\sigma$.
+If $|A|>(k+1)q$, then
+\begin{equation}\label{gap}
+ \sigma>q-(k-1)D-s_{k+2}-s_{k+3}.
+\end{equation}
+
+If $D=0$, then $q\ge7$ and \eqref{middle} gives
+$\sigma>(q-4)/3\ge q/7$. By Lemma~\ref{critical}, applied as in Section~\ref{desc},
+we get $h\ge\sigma$, which is impossible since every proper subgroup
+has size at most $q/7$.
+
+We have $D=q/p'>0$ with $p'\ge p$. From \eqref{middle} and \eqref{gap},
+\[
+ \sigma>\frac{q-(3k-1)D}{3}\ge\frac qp .
+\]
+Here $p'\mid q$, so $q\ge p$ and $\sigma\ge2$. By \eqref{missing},
+$h\ge\sigma>q/p$, whence $1<m<p$. All prime factors of $m$ are
+$1$ modulo $3$, so $m=3L+1\ge7$. Also $p'\mid h$, giving $q/p\ge m$.
+
+Write $|P|=L+\rho$, $|T|=L+2-2\rho$, $\rho\ge1$. Now $\sigma\ge4$.
+The extra constraint in Section~\ref{desc} gives $s_{k+3}\le h|T|$.
+If $\rho\ge2$, then $s_{k+3}\le (L-2)h\le(q+D)/3-h$.
+Equation \eqref{gap} yields
+$\sigma>h+(q-(3k-1)D)/3\ge h$, a contradiction. Thus $\rho=1$
+and \eqref{descending} finishes the induction.
+\newpage
+\linespread{1.12}\selectfont
+\setlength{\parskip}{2.5pt}
+\section{Even orders and the uniform formula}\label{final}
+Let $n=2m$ and let $A$ miss $t$. Write $U$ for the parity class
+of $t$, $E=A\cap U$ and $O=A\setminus E$. If $|A|\ge m+1$, then
+$O$ is nonempty. For each $a\in O$,
+\[
+  t-a-(O\setminus\{a\})\subseteq U\setminus E .
+\]
+Indeed the complementary term has the opposite parity to both chosen
+terms. Counting gives $|O|-1\le m-|E|$, so $|A|=m+1$ and the inclusion
+is equality. Summing the elements of the two equal sets gives
+\[
+ (|O|-1)t-(|O|-2)a-\sum_{x\in O}x=\sum_{x\in U\setminus E}x .
+\]
+If $|O|\ge3$, multiplication by $|O|-2$ takes the same value on $O$.
+This is impossible since multiplication by a positive integer $k$ in
+a cyclic group has fibers of size at most $k$. Thus $|E|\ge m-1$.
+
+Suppose $m\ge6$. There exists $a\in E$ for which $2x=t-a$ has at most
+one solution in $E$, since each $x$ accounts for at most one $a$.
+There are at least $2|E|-m\ge4$ pairs in $E$ with $x+y=t-a$.
+At most three have a coincidence with each other or with $a$. This
+contradicts the choice of $A$. The even residues give the matching
+lower bound $m$, which finishes the proof of Theorem~\ref{main}.
+
+\subsection*{A single expression for all positive orders}
+Set $e_0=9$ when $9\mid n$ or $n\in\{10,15\}$, and $e_0=7$ otherwise.
+Let
+\[
+ e(n)=\max(\{e_0\}\cup\{n/d:d\mid n,\ d\equiv2\pmod3\}).
+\]
+\begin{corollary}\label{uniform}
+For every $n\ge1$,
+\[
+ \boxed{\displaystyle \crit(n)=1+\min\{n,\lfloor(n+e(n))/3\rfloor\}.}
+\]
+\end{corollary}
+\noindent
+For $n\ge11$ this is Theorem~\ref{main}. When a least divisor $p$ of the
+indicated type exists, write $n=ph$. Then $3\mid(n+h)$. For $h\ge5$,
+replacing $h$ by $\max(7,h)$ does not change $\floor{(n+h)/3}$.
+If $9\mid n$, then $9\mid h$. The cases $h=1$, $h=3$ and $n=15$ give
+the indicated exceptions. Values $h=2,4$ would force $p=2$ and $n<11$.
+
+For $1\le n\le10$ the successive thresholds are
+$2,3,4,4,5,5,5,6,7,7$. Orders at most three are immediate. For even
+orders use the bound $m+2$ proved at the start of this section and
+the interval examples. At order ten the set $\{1,2,4,6,8,9\}$ misses
+zero. Orders five and seven follow from \eqref{localineq}, and order
+nine follows from Section~\ref{third} with $q=3$.
+\newpage
+\linespread{1.22}\selectfont
+\setlength{\parskip}{3.5pt}
+\section{The prime-order input}\label{polynomial}
+Here is the interpolation argument used in the formal proof, in the
+spirit of Alon, Nathanson and Ruzsa \cite{ANR}. Let $A,B,C\subseteq\Fp$
+be nonempty, $p\ge5$. Choose subsets of sizes $a+1,b+1,c+1$.
+On each subset interpolate a univariate function, and retain the
+coefficient at degree $a,b,c$, respectively. Apply these three linear
+functionals successively to functions of three variables. Denote the
+resulting scalar functional by $\Lambda$.
+
+On monomials of total degree at most $a+b+c$ this extracts precisely the
+coefficient of $x^ay^bz^c$. Indeed, unless the exponents are $a,b,c$,
+at least one exponent is smaller than its index, and the corresponding
+functional annihilates that factor.
+
+Let $L=x+y+z-t$. If there is no solution of $x+y+z=t$ on the three
+sets with $V(x,y,z)\ne0$, then $VL^{p-1}$ and $V$ agree on the grid by
+Fermat's theorem. Take $a+b+c=p-1+\deg V$. The two functionals would
+agree, yet $\Lambda(V)=0$. The following table lists the coefficient
+of $VL^{p-1}$ multiplied by $a!b!c!/(p-1)!$, by the multinomial formula.
+\[
+\begin{array}{c|c}
+ V & \mbox{scaled coefficient}\\ \hline
+ 1 & 1\\
+ x-y & a-b\\
+ (x-y)(x-z)(y-z) & (a-b)(a-c)(b-c)
+\end{array}
+\]
+For instance the monomial $x^iy^jz^k$ in $V$ contributes the product
+of the falling factorials of $a,b,c$ of orders $i,j,k$. A falling
+factorial is zero when its order exceeds the corresponding index.
+
+\stage{Three different fibers}
+If $|A|+|B|+|C|\ge p+2$, choose $a,b,c$ within the three size limits
+with sum $p-1$. Use the first row.
+
+\stage{Two entries from one fiber}
+Take the sets $A,A,C$ with $2|A|+|C|\ge p+4$.
+Set $a=|A|-1$, $b=\min(|A|-2,p-a)$ and $c=p-a-b$.
+Then $0\le b<a<p$ and $0\le c<|C|$. Use the second row.
+
+\stage{Three entries from one fiber}
+Take $A,A,A$ with $3|A|\ge p+8$.
+Use $a=\floor{(p+7)/3}$, $b=a-1$, $c=p+2-a-b$.
+Then $0\le c<b<a<|A|$. Use the last row. In each case the displayed
+coefficient is nonzero in $\Fp$, giving the required contradiction.
+Together these arguments prove \eqref{localineq} directly.
+\newpage
+\linespread{1.08}\selectfont
+\setlength{\parskip}{2.0pt}
+\section{Verification and references}
+The formal development uses Lean 4.36.0 with Mathlib. The statement
+of Theorem~\ref{main} is in \texttt{AllCritical/Statement.lean}, which
+imports the original problem definitions and a basic module on primes.
+It contains no solution imports. The independent formulation of
+Corollary~\ref{uniform} uses the image under summation of the family
+of three-element subsets.
+
+\subsection*{Guide to the declarations}
+\begin{description}
+ \item[\mdseries\texttt{TripleCover.solved}] The original question about $3^r$,
+ proved separately by a union and intersection argument in successive
+ quotients. This proof does not use the general Kneser theorem.
+ \item[\mdseries\texttt{TripleCover.Sumset.kneser}] The finite-group sumset bound
+ used in Section~\ref{quot}, following the convergent method in \cite{DeVos}.
+ \item[\mdseries\texttt{TripleCover.Composite.threshold\_three}] The exact result
+ for multiples of three in the range of the conjecture. The even-order
+ argument is in the same part of the development.
+ \item[\mdseries\texttt{TripleCover.Full.coprime\_families}] The inductive bounds
+ in Sections~\ref{levels} to \ref{two}, including the prime-order
+ interpolation calculation of Section~\ref{polynomial}.
+ \item[\mdseries\texttt{TripleCover.Full.solved}] Theorem~\ref{main} in its
+ original two-branch form.
+ \item[\mdseries\texttt{CyclicReview.all\_orders}] Corollary~\ref{uniform} for
+ all positive orders using literal three-element subsets.
+\end{description}
+
+The 125 selected theorems and their dependencies were exported and
+rechecked locally. The finite searches are separate from the symbolic
+proof. This working draft has not been peer reviewed.
+
+\begingroup\small
+\begin{thebibliography}{6}
+\markboth{Verification and references}{}
+\raggedright
+\setlength{\itemsep}{3pt}
+\bibitem{ANR}
+N. Alon, M. B. Nathanson and I. Z. Ruzsa.
+\href{https://web.math.princeton.edu/~nalon/PDFS/anrf3.pdf}{The polynomial method and restricted sums of congruence classes}.
+\emph{J. Number Theory} 56 (1996), 404--417.
+\bibitem{Baj}
+B. Bajnok. The $h$-critical number of finite abelian groups.
+\emph{Uniform Distribution Theory} 10 (2015), no.~2, 93--115.
+\href{https://arxiv.org/abs/1412.4058}{arXiv:1412.4058}, Proposition~15 and Conjecture~17.
+\bibitem{Err}
+B. Bajnok. Corrigendum to the $h$-critical number of finite abelian groups.
+\emph{Uniform Distribution Theory} 12 (2017), no.~2, 119--124.
+\href{https://doi.org/10.1515/udt-2017-0018}{doi:10.1515/udt-2017-0018}.
+\bibitem{DH}
+J. A. Dias da Silva and Y. O. Hamidoune. Cyclic spaces for Grassmann derivatives and
+additive theory. \emph{Bull. London Math. Soc.} 26 (1994), 140--146.
+\href{https://doi.org/10.1112/blms/26.2.140}{doi:10.1112/blms/26.2.140}.
+\bibitem{DeVos}
+M. DeVos. A short proof of Kneser's addition theorem for abelian groups.
+\href{https://arxiv.org/abs/1303.3539}{arXiv:1303.3539}.
+\bibitem{HR}
+D. Han and Y. Ren. When do restricted sumsets cover a finite abelian group?
+\href{https://arxiv.org/abs/2610.14496}{arXiv:2610.14496}, Theorem~1.4.
+\end{thebibliography}
+\endgroup
+\end{document}

@@ -1,0 +1,50 @@
+Lean 4.36.0 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9.
+Mathlib fc4f59e577feb1a4956671bc04ac18aaaf8cd842. All dependency pins matched.
+Empty initial build directory. All local Lean modules compiled in order.
+TripleCover.lean  sha256 154d08d63ac2a5ef6008b628c9248306d1ccd648fbd6a1f3fb4d4793176f80a4
+'TripleCover.translate_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TripleCover.translate_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+TripleCover/Packing.lean  sha256 0a28ba9940e6fabccf497fe4e14b04cade43de3f3b49ee2425a2d10eaffdd745
+'TripleCover.packing_core' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TripleCover.packing' depends on axioms: [propext, Classical.choice, Quot.sound]
+TripleCover/Projections.lean  sha256 c58b1467320e062672ce6a49313e6d3b71e44c395f16935523b637a57d8301e3
+'TripleCover.three_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TripleCover.reach_third' depends on axioms: [propext, Classical.choice, Quot.sound]
+TripleCover/Fibers.lean  sha256 30d939fc39a205baee09f89c66d56b6cd15d74546cce5b61f61024721d4ee96d
+'TripleCover.uniform' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TripleCover.count_loss' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TripleCover.enough' depends on axioms: [propext, Classical.choice, Quot.sound]
+TripleCover/LevelSets.lean  sha256 1bda28ad35bea8c05b1f404c7039be82ff0b68d1cd97dea59c67cbdfc243e6b0
+'TripleCover.level_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TripleCover.sum_full' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TripleCover.triple_in_cell' depends on axioms: [propext, Classical.choice, Quot.sound]
+TripleCover/Collisions.lean  sha256 ac5706f98571ce3e74719f75f64799b40480e3a5b70288683d5d1d5a16171fc2
+'TripleCover.pair_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TripleCover.avoid_three' depends on axioms: [propext, Classical.choice, Quot.sound]
+TripleCover/Three.lean  sha256 90219cf5d6b19a7427eda8838499be95e43bad1509c606749e7efaf6c939b6d9
+'TripleCover.one_one_three' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TripleCover.one_two_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TripleCover.forced_diagonal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TripleCover.third_nonempty' depends on axioms: [propext, Classical.choice, Quot.sound]
+TripleCover/Diagonal.lean  sha256 5a103038c7a97e9b3dfc618d2e24bf1fe0d44d06694bfc2333bc96cb1637ef21
+'TripleCover.at_most_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TripleCover.no_projected_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+TripleCover/Reduction.lean  sha256 7f19d14471fc9b9e43e91119bfa92f46d50f3f1598f0ad8f7da01283281c67c9
+'TripleCover.near_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TripleCover.first_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+TripleCover/Enlarge.lean  sha256 0e0ad2f19e492ec1dd5b470dc94e696be9165c3b8f3ce4e44ed9172eab73c0f1
+'TripleCover.total_holes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TripleCover.lift_distinct' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TripleCover.enlarge' depends on axioms: [propext, Classical.choice, Quot.sound]
+TripleCover/Upper.lean  sha256 d0e21ed548fa635241c7746b8c8712415437727f4ac9eb561148eb54110fddb4
+'TripleCover.power_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TripleCover.power_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+TripleCover/Example.lean  sha256 dee94428c682bacac38ec09d42fa57c9dea4aa05a0dfa78abe0aab6a1a39c248
+'TripleCover.example_size' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TripleCover.misses_twice' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TripleCover.lower_example' depends on axioms: [propext, Classical.choice, Quot.sound]
+TripleCover/Answer.lean  sha256 1b93d8e596dd8fff57e0dde2eaacb7616aaa838eac1bd75f28d0869e7307069c
+'TripleCover.power_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TripleCover.exact_power' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TripleCover.solved' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS. Rebuilt 13 modules and audited 33 declarations.

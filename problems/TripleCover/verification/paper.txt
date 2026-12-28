@@ -1,0 +1,5 @@
+The restricted three-critical number of a cyclic group
+  three-critical.pdf   sha256 a7e7eebb1d0f3a6d6a361dc72155538d6cd5b3c5aa931558a4b0babbea96122d
+  13 页，19647 个字符，最小文字页边距 23.7 pt。
+  67 个内部跳转，7 个外链框，56 个命名目标。
+  嵌入字体资源 15 项。标准字体资源 无。
